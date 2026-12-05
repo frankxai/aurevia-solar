@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { COMPANY } from '@/lib/company';
 import { PRICING } from '@/lib/pricing';
 
-type Errors = Partial<Record<'name' | 'email' | 'postalCode' | 'projectType', string>>;
+type Errors = Partial<Record<'name' | 'email' | 'postalCode' | 'projectType' | 'budgetRange', string>>;
+type Status = 'idle' | 'submitting' | 'success' | 'unavailable';
 
 const projectTypes = [
   { value: 'anwesen', label: 'Wohnhaus oder Anwesen' },
@@ -25,11 +26,11 @@ const budgets = [
 export function AnalyseForm() {
   const uid = useId();
   const [errors, setErrors] = useState<Errors>({});
-  const [mailPrepared, setMailPrepared] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
   const fid = (name: string) => `${uid}-${name}`;
 
-  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const get = (key: string) => String(formData.get(key) ?? '').trim();
@@ -55,36 +56,69 @@ export function AnalyseForm() {
       return;
     }
 
-    const projectLabel =
-      projectTypes.find((project) => project.value === get('projectType'))?.label ??
-      get('projectType');
-    const budgetLabel =
-      budgets.find((budget) => budget.value === get('budgetRange'))?.label ?? 'Keine Angabe';
-    const subject = `Anfrage Autarkie-Analyse · ${get('postalCode')}`;
-    const body = [
-      'Guten Tag,',
-      '',
-      'ich möchte eine objektbezogene Autarkie-Analyse anfragen.',
-      '',
-      `Name: ${get('name')}`,
-      `E-Mail: ${get('email')}`,
-      `Telefon: ${get('phone') || 'Keine Angabe'}`,
-      `Postleitzahl: ${get('postalCode')}`,
-      `Objektart: ${projectLabel}`,
-      `Investitionsrahmen: ${budgetLabel}`,
-      `Hinweise: ${get('notes') || 'Keine Angabe'}`,
-      '',
-      'Bitte bestätigen Sie vor einer Beauftragung Umfang, Honorar, Zeitplan und benötigte Unterlagen.',
-    ].join('\n');
+    setStatus('submitting');
 
-    setMailPrepared(true);
-    window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: get('name'),
+          email: get('email'),
+          phone: get('phone'),
+          postalCode: get('postalCode'),
+          projectType: get('projectType'),
+          budgetRange: get('budgetRange'),
+          notes: get('notes'),
+        }),
+      });
+
+      if (response.status === 201) {
+        setStatus('success');
+        return;
+      }
+
+      if (response.status === 400) {
+        const body = (await response.json().catch(() => null)) as {
+          errors?: Errors;
+        } | null;
+        setErrors(body?.errors ?? {});
+        setStatus('idle');
+        return;
+      }
+
+      // 503 and anything unexpected: do not pretend it worked.
+      setStatus('unavailable');
+    } catch {
+      setStatus('unavailable');
+    }
   }
 
   const field =
     'mt-2 block min-h-[52px] w-full border border-rule bg-surface px-4 text-base text-ink outline-none transition-colors duration-micro ease-au focus:border-ink';
   const label = 'block text-sm font-medium text-ink';
   const errorClass = 'mt-2 text-sm text-copper-text';
+
+  if (status === 'success') {
+    return (
+      <div
+        role="status"
+        className="space-y-3 border border-rule bg-copper-soft p-6 text-sm leading-relaxed text-ink"
+      >
+        <p className="font-medium">Ihre Anfrage ist bei uns eingegangen.</p>
+        <p>
+          Wir prüfen Ihre Angaben und melden uns per E-Mail an die von Ihnen angegebene Adresse.
+          Falls Sie innerhalb weniger Werktage nichts hören, erreichen Sie uns unter{' '}
+          <a href={`tel:${COMPANY.phoneHref}`} className="font-medium underline underline-offset-4">
+            {COMPANY.phone}
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+
+  const submitting = status === 'submitting';
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-7">
@@ -205,6 +239,7 @@ export function AnalyseForm() {
             </option>
           ))}
         </select>
+        {errors.budgetRange ? <p className={errorClass}>{errors.budgetRange}</p> : null}
       </div>
 
       <div>
@@ -221,20 +256,41 @@ export function AnalyseForm() {
       </div>
 
       <p className="border-l border-rule pl-4 text-sm leading-relaxed text-ink-3">
-        Beim Fortfahren öffnet sich Ihr E-Mail-Programm mit einem vorbereiteten Entwurf. Diese
-        Website übermittelt oder speichert die Angaben nicht. Sie versenden die Nachricht erst
-        selbst. Mehr dazu in der <Link href="/datenschutz" className="text-ink underline underline-offset-4">Datenschutzerklärung</Link>.
+        Beim Absenden übermitteln Sie Ihre Angaben an uns; wir speichern sie zur Bearbeitung dieser
+        Anfrage. Mehr dazu in der{' '}
+        <Link href="/datenschutz" className="text-ink underline underline-offset-4">
+          Datenschutzerklärung
+        </Link>
+        .
       </p>
 
-      {mailPrepared ? (
-        <p role="status" className="border border-rule bg-copper-soft p-4 text-sm leading-relaxed text-ink">
-          Der E-Mail-Entwurf wurde vorbereitet. Bitte prüfen und senden Sie ihn in Ihrem
-          E-Mail-Programm. Falls sich kein Programm öffnet, schreiben Sie an{' '}
-          <a href={`mailto:${COMPANY.email}`} className="font-medium underline underline-offset-4">
-            {COMPANY.email}
-          </a>
-          .
-        </p>
+      {status === 'unavailable' ? (
+        <div
+          role="alert"
+          className="space-y-2 border border-rule bg-copper-soft p-4 text-sm leading-relaxed text-ink"
+        >
+          <p className="font-medium">
+            Die Anfrage konnte gerade nicht übermittelt werden. Es wurde nichts gesendet und nichts
+            gespeichert.
+          </p>
+          <p>
+            Bitte rufen Sie an:{' '}
+            <a
+              href={`tel:${COMPANY.phoneHref}`}
+              className="font-medium underline underline-offset-4"
+            >
+              {COMPANY.phone}
+            </a>{' '}
+            — oder schreiben Sie an{' '}
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="font-medium underline underline-offset-4"
+            >
+              {COMPANY.email}
+            </a>
+            .
+          </p>
+        </div>
       ) : null}
 
       <div className="flex flex-col gap-4 border-t border-rule pt-7 sm:flex-row sm:items-center sm:justify-between">
@@ -244,9 +300,10 @@ export function AnalyseForm() {
         </p>
         <button
           type="submit"
-          className="flex min-h-[52px] items-center justify-center bg-ink px-8 text-base font-medium text-paper transition-opacity duration-micro ease-au hover:opacity-85"
+          disabled={submitting}
+          className="flex min-h-[52px] items-center justify-center bg-ink px-8 text-base font-medium text-paper transition-opacity duration-micro ease-au hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          E-Mail vorbereiten
+          {submitting ? 'Wird gesendet …' : 'Anfrage senden'}
         </button>
       </div>
     </form>
