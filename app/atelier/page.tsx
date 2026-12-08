@@ -186,7 +186,7 @@ export default function AtelierPage() {
               <h3 className="text-2xl font-bold text-white">Vertrieb über die Fachbetriebe</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Aurevia zeigt keine Lagerbestände, Preise oder Reservierungen. Hardware, Konditionen
-                und Lieferzeiten bestätigen die Fachbetriebe der RIAL-Gruppe objektbezogen und vor
+                und Lieferzeiten bestätigen die zuständigen Fachbetriebe objektbezogen und vor
                 Beauftragung.
               </p>
             </div>

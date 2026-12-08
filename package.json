@@ -7,13 +7,14 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-public-invariants.mjs",
+    "prebuild": "node scripts/check-public-invariants.mjs && node --test \"tests/**/*.test.mjs\"",
     "build": "next build",
     "check:public": "node scripts/check-public-invariants.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "node --experimental-strip-types --test",
-    "test:metadata": "node scripts/test-metadata.js"
+    "test:metadata": "node scripts/test-metadata.js",
+    "test:invariants": "node --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

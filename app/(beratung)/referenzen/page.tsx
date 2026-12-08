@@ -5,10 +5,10 @@ import { Figure } from '@/components/Figure';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/referenzen' },
-  openGraph: { title: 'Referenzen', description: 'Referenzaufnahmen von Solarüberdachungen, Terrassendächern und Solarzäunen aus dem RIAL-Medienbestand.', type: 'website', locale: 'de_DE', siteName: 'Aurevia' },
+  openGraph: { title: 'Referenzen', description: 'Referenzaufnahmen von Solarüberdachungen, Terrassendächern und Solarzäunen aus dem eigenen Medienbestand.', type: 'website', locale: 'de_DE', siteName: 'Aurevia' },
   title: 'Referenzen',
   description:
-    'Referenzaufnahmen von Solarüberdachungen, Terrassendächern und Solarzäunen aus dem RIAL-Medienbestand.',
+    'Referenzaufnahmen von Solarüberdachungen, Terrassendächern und Solarzäunen aus dem eigenen Medienbestand.',
 };
 
 /**
@@ -39,7 +39,7 @@ export default function Referenzen() {
       <PageHeader
         label="Referenzaufnahmen"
         title="Gebaut, nicht gerendert."
-        lead="Die Aufnahmen stammen aus dem RIAL-Medienbestand und zeigen reale bauliche Ausführungen. Sie belegen nur das sichtbare Motiv; Leistungsdaten, Projektzuordnung und Übertragbarkeit folgen daraus nicht."
+        lead="Die Aufnahmen stammen aus dem eigenen Medienbestand und zeigen reale bauliche Ausführungen. Sie belegen nur das sichtbare Motiv; Leistungsdaten, Projektzuordnung und Übertragbarkeit folgen daraus nicht."
       />
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-section sm:px-8">

@@ -1,15 +1,16 @@
+import { buildStructuredData } from '@/lib/structured-data.mjs';
+
+/**
+ * Renders the site-wide JSON-LD graph. The data lives in `lib/structured-data.mjs`
+ * so the prebuild invariant test can assert its contents without rendering React.
+ */
 export default function JsonLd() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Aurevia",
-    "url": "https://aurevia-solar.vercel.app",
-    "description": "Objektbezogene Beratung für die Energieautonomie von Wohnhäusern, Höfen und privaten Anwesen in Niedersachsen und im Harz."
-  };
+  const data = buildStructuredData();
 
   return (
     <script
       type="application/ld+json"
+      // JSON.stringify output only; no user input reaches this string.
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
     />
   );
