@@ -2,7 +2,14 @@
 
 Status: SSOT v2.0
 Geltungsbereich: Öffentliche Aurevia-Webexperience
-Markeninhaber / Vertragspartner: RIAL Energy GmbH (siehe `lib/company.ts`)
+Markeninhaber / Vertragspartner: AER GmbH, Herrhäuser Str. 11, 38723 Seesen
+(Amtsgericht Braunschweig HRB 212636) - siehe `lib/company-data.mjs`
+
+> **Entity note, 2026-12-08.** AER GmbH replaced the former RIAL Energy GmbH as the
+> owner and contracting party. That is a different register entry (HRB 212636 vs 210762),
+> so this document does **not** claim a succession of businesses: where the retired name
+> survives below, it is historical estate naming from before the ruling, not a current
+> attribution.
 
 ## Änderungsprotokoll
 
@@ -19,7 +26,7 @@ Markeninhaber / Vertragspartner: RIAL Energy GmbH (siehe `lib/company.ts`)
 
 ## 1. Rolle und Publikum
 
-Aurevia ist die **Digital-Forge-Marke** des RIAL-Solar-Estates: deutsche
+Aurevia ist die **Digital-Forge-Marke** des Solar-Estates: deutsche
 Solar-Ingenieurspraxis, destilliert in installierbare AI Skills, Multi-Agenten-Workflows,
 Prompt-Packs, Engineering-Software und White-Label-Templates.
 
@@ -47,7 +54,7 @@ Transformationsversprechen an den Käufer: *from prompt-guessing to engineered o
 ## 3. Rolle im Solar-Estate
 
 - **Aurevia:** digitale Produkte, AI Skills, Engineering-Software, Templates. Global, englischsprachig.
-- **RIAL Energy GmbH:** Rechtsträger und benannter Vertragspartner.
+- **AER GmbH:** Rechtsträger und benannter Vertragspartner (HRB 212636, Seesen).
 - **PV Lager:** Komponenten-Handel, Bestand, Verfügbarkeit. Aurevia zeigt niemals Live-Bestand.
 - **SolarCarport.tech:** Carport-Systeme und Hardware-Konversion. Hardware-Leads werden
   dorthin geleitet, mit Attributions-Links.
@@ -57,7 +64,7 @@ Aurevia darf visuell, verbal und in der Informationsarchitektur keine Kopie dies
 sein — und umgekehrt: keine Estate-Marke übernimmt Aurevia-Flächen oder -Dateien per Kopie.
 
 Die deutschsprachigen Beratungsseiten (Analyse/Konzept/Realisierung) bleiben unverändert
-online, bis die Beratungsreise zu SolarCarport.tech / RIAL migriert ist. Für sie gilt v1
+online, bis die Beratungsreise zu SolarCarport.tech migriert ist. Für sie gilt v1
 unverändert weiter.
 
 ## 4. Distinktive Experience-Regeln
@@ -111,7 +118,7 @@ Nicht als universelle öffentliche Tatsache darstellen:
 - Garantien, Zertifikate, Schnee-/Windlast- oder andere Leistungswerte,
 - Statik, Elektroplanung, Netzfreigabe, Genehmigung oder Inbetriebnahmefreigabe.
 
-Unternehmens- und Rechtsdaten ausschließlich aus `lib/company.ts`.
+Unternehmens- und Rechtsdaten ausschließlich aus `lib/company-data.mjs` (via `lib/company.ts`).
 
 ## 6a. Claim-Regeln für digitale Produkte (neu in v2)
 
@@ -148,7 +155,7 @@ Unternehmens- und Rechtsdaten ausschließlich aus `lib/company.ts`.
   Aurevia-Branding — das bleibt bei PV Lager und SolarCarport.tech.
 - Kein Ersatz für Statiker, Elektrofachplanung, Netzbetreiber, Behörden oder Steuerberatung.
 - Keine Veröffentlichung von Kundenidentitäten oder nicht belegten Testimonials.
-- Kein Reskin von RIAL, PV Lager, SolarCarport.tech oder VR Gebäudetechnik.
+- Kein Reskin von RIAL (historischer Estate-Name), PV Lager, SolarCarport.tech oder VR Gebäudetechnik.
 - Keine visuelle Aufwertung durch generische Luxus-, AI- oder SaaS-Effekte.
 - Kein Produkt-Launch ohne Definition-of-Done (Dateien real, Evals veröffentlicht,
   Lizenz enthalten, Zahlen generiert).

@@ -150,6 +150,50 @@ for (const filename of Object.keys(skillFiles)) {
   }
 }
 
+// --- Retired entity: name-blind scan, not one-line assertion -----------------
+// The brand migration retired "RIAL Energy GmbH" (AER GmbH is a different register entry,
+// HRB 212636 vs 210762). The first pass asserted only `/version:\s*0\.2/` on the Estate
+// Architect file, so its `author:` line kept publishing "a brand of RIAL Energy GmbH" in a
+// file that /atelier and `lib/digital-products.ts` link as real brand copy.
+//
+// The class of miss is a gate that checks one sentinel line of a multi-line document. So the
+// rule below checks the name itself, everywhere it can be published:
+//   - public downloads: zero tolerance, no escape hatch (current copy must never name it);
+//   - shipped source: named only on a line that also labels it retired/historical, which keeps
+//     the one legitimate record in `lib/company-data.mjs` while failing a live assertion.
+const retiredEntityName = /RIAL\s*Energy\s*GmbH/i;
+const retiredEntityToken = /\bRIAL\b/i;
+const HISTORICAL_MARKER = /retired|former|previously|historical|pre-migration|superseded|ehemalig/i;
+
+function unmarkedRetiredMentions(source) {
+  const hits = [];
+  source.split('\n').forEach((line, index) => {
+    if (!retiredEntityToken.test(line)) return;
+    if (HISTORICAL_MARKER.test(line)) return;
+    hits.push({ line: index + 1, text: line.trim() });
+  });
+  return hits;
+}
+
+for (const dir of scanDirs) {
+  for (const file of walk(dir)) {
+    for (const hit of unmarkedRetiredMentions(read(file))) {
+      fail(`${file}:${hit.line}: names the retired entity as current - ${hit.text}`);
+    }
+  }
+}
+
+for (const filename of readdirSync(skillsDir)) {
+  const rel = `public/skills/${filename}`;
+  if (!statSync(join(root, rel)).isFile()) continue;
+  const source = read(rel);
+  if (retiredEntityName.test(source)) {
+    fail(`${rel}: publishes the retired legal entity "RIAL Energy GmbH"`);
+  } else if (retiredEntityToken.test(source)) {
+    fail(`${rel}: names the retired entity "RIAL" in current public copy`);
+  }
+}
+
 // --- Homepage proof-module sentinels ------------------------------------------
 const home = read('app/page.tsx');
 if (!home.includes('slug="dji-0081"')) fail('homepage must use the audited hero media');
@@ -179,5 +223,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Public invariant check passed: ${manifest.length} media entries, recursive claim scan over ${scanDirs.join(', ')} + public/skills.`,
+  `Public invariant check passed: ${manifest.length} media entries, recursive claim scan over ${scanDirs.join(', ')} + public/skills, no retired entity in public downloads.`,
 );
