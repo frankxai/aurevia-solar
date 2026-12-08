@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <p className="font-display text-lg font-semibold tracking-tight">Aurevia</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-2">
                   Objektbezogene Analyse und Konzeptentwicklung für Energieautonomie. Aurevia ist
-                  eine Beratungsmarke der RIAL Energy GmbH, Seesen (Harz).
+                  eine Beratungsmarke der AER GmbH, Seesen (Harz).
                 </p>
               </div>
 
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
 
             <p className="au-rule mt-10 pt-6 text-xs text-ink-3">
-              © {new Date().getFullYear()} Aurevia. Eine Marke der RIAL Energy GmbH.
+              © {new Date().getFullYear()} Aurevia. Eine Marke der AER GmbH.
             </p>
           </div>
         </footer>

@@ -53,8 +53,14 @@ export default function Impressum() {
           <dd>
             {COMPANY.vatId} <span className="text-ink-3">(gemäß § 27 a UStG)</span>
           </dd>
-          <dt>Steuernummer</dt>
-          <dd>{COMPANY.taxNumber}</dd>
+          {/* Omitted while COMPANY.taxNumber is null: the previous number belonged to the
+              retired entity. See the [LEGAL] note in lib/company-data.mjs. */}
+          {COMPANY.taxNumber ? (
+            <>
+              <dt>Steuernummer</dt>
+              <dd>{COMPANY.taxNumber}</dd>
+            </>
+          ) : null}
         </dl>
 
         <h2>Redaktionell verantwortlich</h2>

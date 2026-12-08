@@ -170,7 +170,7 @@ test('JSON-LD carries the Impressum NAP and invents nothing', () => {
   assert.equal(org.telephone, COMPANY.phone);
   assert.equal(org.email, COMPANY.email);
   assert.equal(org.vatID, COMPANY.vatId);
-  assert.ok(org.identifier.value.includes('HRB 210762'));
+  assert.ok(org.identifier.value.includes('HRB 212636'));
 
   for (const forbidden of ['openingHours', 'openingHoursSpecification', 'geo', 'priceRange']) {
     assert.equal(org[forbidden], undefined, `invented field on LocalBusiness: ${forbidden}`);
@@ -186,6 +186,18 @@ test('JSON-LD carries the Impressum NAP and invents nothing', () => {
   });
   for (const required of ['LocalBusiness', 'Service', 'Product', 'Offer']) {
     assert.ok(types.has(required), `missing required @type: ${required}`);
+  }
+});
+
+test('no retired entity name survives in a generated surface', () => {
+  // Regression guard for the brand migration: the previous legal entity is retired and
+  // must not be reintroduced into anything a crawler or an agent reads.
+  const surfaces = {
+    'JSON-LD': JSON.stringify(buildStructuredData()),
+    'llms.txt': buildLlmsText(),
+  };
+  for (const [surface, text] of Object.entries(surfaces)) {
+    assert.equal(text.includes('RIAL'), false, `${surface} still names the retired entity`);
   }
 });
 
