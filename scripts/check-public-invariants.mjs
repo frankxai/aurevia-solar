@@ -206,8 +206,19 @@ const figure = read('components/Figure.tsx');
 if (!figure.includes('MediaFallback')) fail('media primitive must retain its designed fallback');
 
 const analysisForm = read('components/AnalyseForm.tsx');
-if (!analysisForm.includes('mailto:')) fail('analysis form must retain a user-controlled handoff');
 if (analysisForm.includes('/api/quiz')) fail('analysis form must not call the retired intake API');
+// Lead capture is server-side now: no mail-client draft, an explicit success state, and a
+// visible failure state instead of a fabricated success when the route is unavailable.
+if (!analysisForm.includes("fetch('/api/leads'")) {
+  fail('analysis form must post to the server-side lead route');
+}
+if (analysisForm.includes('?subject=')) fail('analysis form must not open a pre-filled mail draft');
+if (!analysisForm.includes("status === 'success'")) {
+  fail('analysis form must render a real success state');
+}
+if (!analysisForm.includes("status === 'unavailable'")) {
+  fail('analysis form must render the fallback contact when the lead route is unavailable');
+}
 
 const styles = read('app/globals.css');
 for (const deadUtility of ['glow-card', 'text-gradient-gold', 'animate-float']) {
