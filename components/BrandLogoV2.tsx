@@ -51,7 +51,7 @@ export function BrandLogoV2({ variant = 'full', className = '' }: BrandLogoV2Pro
           </span>
         </div>
         <span className="text-[10px] text-slate-400 tracking-wide font-normal block mt-0.5">
-          RIAL Energy GmbH · Seesen
+          AER GmbH · Seesen
         </span>
       </div>
     </div>

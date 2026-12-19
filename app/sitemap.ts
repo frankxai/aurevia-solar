@@ -1,27 +1,11 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { sitemapRoutes } from '@/lib/site-routes.mjs';
 
+/**
+ * Built from the shared route registry (lib/site-routes.mjs). Draft routes are
+ * filtered out there, and `lastModified` is a reviewed date instead of `new Date()`,
+ * which previously claimed every URL changed on every request.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://aurevia-solar.vercel.app';
-
-  const routes = [
-    '',
-    '/atelier',
-    '/shop',
-    '/proof',
-    '/agb',
-    '/analyse',
-    '/autarkie',
-    '/datenschutz',
-    '/herkunft',
-    '/impressum',
-    '/konzept',
-    '/realisierung',
-    '/referenzen',
-    '/widerruf',
-  ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-  }));
+  return sitemapRoutes() as MetadataRoute.Sitemap;
 }

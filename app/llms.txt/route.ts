@@ -1,28 +1,16 @@
-import { NextResponse } from 'next/server';
+import { buildLlmsText } from '@/lib/llms.mjs';
 
-export async function GET() {
-  const baseUrl = 'https://aurevia-solar.vercel.app';
+export const dynamic = 'force-static';
 
-  const content = `# Aurevia Solar - Public Routes
-This site contains information about Aurevia, a solar energy consulting service in the Harz region.
-
-- [Home](${baseUrl}/)
-- [Hardware Atelier](${baseUrl}/atelier)
-- [Digital Shop](${baseUrl}/shop)
-- [Proof & Verifications](${baseUrl}/proof)
-- [Autarkie](${baseUrl}/autarkie)
-- [Konzept](${baseUrl}/konzept)
-- [Realisierung](${baseUrl}/realisierung)
-- [Referenzen](${baseUrl}/referenzen)
-- [Herkunft](${baseUrl}/herkunft)
-- [Analyse](${baseUrl}/analyse)
-- [Impressum](${baseUrl}/impressum)
-- [Datenschutz](${baseUrl}/datenschutz)
-- [AGB](${baseUrl}/agb)
-- [Widerruf](${baseUrl}/widerruf)
-`;
-
-  return new NextResponse(content, {
-    headers: { 'Content-Type': 'text/plain' },
+/**
+ * Generated, not a static file: the content comes from the same route registry the
+ * sitemap uses, so it cannot drift from the real route set.
+ */
+export function GET() {
+  return new Response(buildLlmsText(), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
   });
 }

@@ -3,7 +3,7 @@ name: aurevia-estate-architect
 version: 0.2.0
 status: draft
 description: Planning-assumption assistant for solar carport and rooftop-PV pre-planning. Produces module-count and geometry estimates with explicit assumptions. It does not check stock, does not reserve anything, and its output is not a structural or electrical design.
-author: Aurevia (a brand of RIAL Energy GmbH, Seesen)
+author: Aurevia (a brand of AER GmbH, Seesen)
 license: CC0-1.0
 languages: EN, DE
 ---

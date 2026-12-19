@@ -1,5 +1,5 @@
 /**
- * Commercial terms are deliberately non-numeric until RIAL has approved a live price.
+ * Commercial terms are deliberately non-numeric until AER has approved a live price.
  * The website may explain the commissioning model, but it must not turn an internal
  * recommendation into a universal public offer.
  */

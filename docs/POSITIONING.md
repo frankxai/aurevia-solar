@@ -3,6 +3,8 @@
 Status: v1.0 — 2026-08-19 · Companion to BRAND-EXPERIENCE.md v2 (§6a claim rules bind all copy)
 Language: Forge surfaces are English-first. German remains for legal pages and the
 transitional Beratung section.
+Entity: AER GmbH, Seesen (HRB 212636). Aurevia is its brand; the former name
+RIAL Energy GmbH is retired and is not asserted anywhere in this document.
 
 ## One line
 
@@ -82,7 +84,7 @@ documents you can hand to a Fachbetrieb — with the responsibility line already
 | proof, receipts, eval transcript | testimonials, ratings |
 | planning aid (Planungsgrundlage) | certified / guaranteed |
 | in development — join the waitlist | pre-order now, almost sold out |
-| built on the RIAL 100×100 system | German quality (unanchored) |
+| built on the published 100×100 mm aluminum system | German quality (unanchored) |
 
 ## Page-level copy direction
 
@@ -114,5 +116,5 @@ documents you can hand to a Fachbetrieb — with the responsibility line already
 3. **Then:** swarm suite with a published end-to-end run; white-label template with install
    manifest. Message: "the whole workshop, transferable."
 
-Hardware interest at every step routes to the family business with attribution — Aurevia
-sells the intelligence, RIAL sells the aluminum.
+Hardware interest at every step routes to the hardware estate (SolarCarport.tech / PV Lager)
+with attribution — Aurevia sells the intelligence, the hardware side sells the aluminum.
